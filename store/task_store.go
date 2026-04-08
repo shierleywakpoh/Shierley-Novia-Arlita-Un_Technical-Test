@@ -9,14 +9,14 @@ var Tasks = []models.Task{
 	{ID: 2, Title: "Build API", Done: false},
 }
 
-func GetTasks() []models.Task {
+func GetAllTasks() []models.Task {
 	if (len(Tasks) == 0){
 		return nil
 	}
 	return Tasks
 }
 
-func GetTaskById(id int) *models.Task {
+func GetTaskByID(id int) *models.Task {
 	for _, t := range Tasks {
 		if t.ID == id {		
 			return &t
@@ -25,7 +25,7 @@ func GetTaskById(id int) *models.Task {
 	return nil
 }
 
-func CreateTask(task models.Task) bool {
+func AddTask(task models.Task) bool {
 	var idIsExist bool = false
 	for _, t := range Tasks {
 		if t.ID == task.ID {

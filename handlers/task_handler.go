@@ -9,7 +9,7 @@ import (
 )
 
 func GetTasks(c *fiber.Ctx) error {
-	tasks := store.GetTasks()
+	tasks := store.GetAllTasks()
 	if tasks == nil {
 		return c.Status(404).JSON(fiber.Map{
 			"error": "Tasks not found",
@@ -18,10 +18,10 @@ func GetTasks(c *fiber.Ctx) error {
 	return c.Status(201).JSON(tasks)
 }
 
-func GetTaskById(c *fiber.Ctx) error {
+func GetTask(c *fiber.Ctx) error {
 	idParam := c.Params("id")
 	id, _ := strconv.Atoi(idParam)
-	task := store.GetTaskById(id)
+	task := store.GetTaskByID(id)
 	if task == nil {
 		return c.Status(404).JSON(fiber.Map{
 			"error": "Task not found",
@@ -38,7 +38,7 @@ func CreateTask(c *fiber.Ctx) error {
 		})
 	}
 	
-	response := store.CreateTask(task)
+	response := store.AddTask(task)
 	if (response) {
 		return c.Status(400).JSON(fiber.Map{
 			"error": "ID already exists",

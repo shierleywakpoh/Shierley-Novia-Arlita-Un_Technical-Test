@@ -10,7 +10,7 @@ func main() {
 	app := fiber.New()
 
 	app.Get("/tasks", handlers.GetTasks)
-	app.Get("/tasks/:id", handlers.GetTaskById)
+	app.Get("/tasks/:id", handlers.GetTask)
 	app.Post("/tasks", handlers.CreateTask)
 	app.Delete("/tasks/:id", handlers.DeleteTask)
 	app.Put("/tasks/:id", handlers.UpdateTask)
