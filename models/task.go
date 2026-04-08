@@ -5,3 +5,7 @@ type Task struct {
 	Title string `json:"title"`
 	Done  bool   `json:"done"`
 }
+type UpdateTask struct {
+	Title string `json:"title"`
+	Done  bool   `json:"done"`
+}
